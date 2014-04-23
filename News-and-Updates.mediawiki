@@ -4,7 +4,7 @@
 
 = 15 April 2014 =
 * New naming policy: version numbers consist of '''''TZDB''''' version with the tz database release version combined.
-* Version ''1.8.2014b'' is here with the latest tz database changes (''2014b'').
+* Version [[https://github.com/pavkam/tzdb/tree/1.8.2014b 1.8.2014b]] is here with the latest tz database changes (''2014b'').
 * More alias mappings from CLDR project (wasn't updated for years).
 * Fixed '''TZUpdate''' for some alias cases and renamed to '''TZCompile'''.
 
