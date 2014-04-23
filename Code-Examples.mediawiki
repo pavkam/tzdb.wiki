@@ -1,0 +1,69 @@
+#summary Provides a couple of examples on how to use TZDB.
+
+= Obtaining an arbitrary time zone =
+
+The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
+{{{
+var
+  LAmsterdam: TTimeZone;
+begin
+  LAmsterdam := TBundledTimeZone.Create('Europe/Amsterdam');
+  ...
+  ...
+  LAmsterdam.Free;
+end;
+}}}
+
+The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
+{{{
+var
+  LAmsterdam: TTimeZone;
+begin
+  LAmsterdam := TBundledTimeZone.GetTimeZone('Europe/Amsterdam');
+  ...
+  ...
+end;
+}}}
+
+= Enumerating the available time zones =
+
+The following example simply write on screen all time zones that are known to *TZDB*. You can use this method to display the time zones in a list in your application or whatever other use:
+{{{
+var
+  LTZID: string;
+begin
+  // Write each time zone ID on the console 
+  for LTZID in TBundledTimeZone.KnownTimeZones(true) do
+    WriteLn(LTZID);
+end;
+}}}
+
+Note that I passed {{{true}}} to {{{KnownTimeZones}}} method. This parameter controls whether aliases are included into the output or not.
+
+= Aliases =
+
+*TZDB* also includes a large number of aliases for each time zone ID. For example _Australia/Darwin_ time zone has an alias of _AUS Central Standard Time_ (Windows naming); and _Etc/GMT+1_ has an alias of _GMT+1_. The query operations automatically look up aliases so there is nothing more you should do about them.
+
+= Converting local times =
+
+The following example show a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in _Sydney, Australia_:
+{{{
+var
+  LSydney: TTimeZone;
+  LMadeUpLocalTime, LUniversalTime,
+    LSydneyTime: TDateTime;
+begin
+  // Get the Sydney time zone 
+  LSydney := TBundledTimeZone.GetTimeZone('Australia/Sydney');
+
+  // Encode a local date/time value -- 14th March 2009 at 12:45:00 PM 
+  LMadeUpLocalTime := EncodeDateTime(2009, 03, 14, 12, 45, 00, 00);
+
+  // Find out what was the time in Sydney at that moment 
+  LUniversalTime := TTimeZone.Local.ToUniversalTime(LMadeUpLocalTime);
+  LSydneyTime := LSydney.ToLocalTime(LUniversalTime);
+
+  WriteLn(Format('When in my time zone the time was %s, in Sydney it was %s.',
+   [DateTimeToStr(LMadeUpLocalTime), DateTimeToStr(LSydneyTime)]));
+end;
+}}}
