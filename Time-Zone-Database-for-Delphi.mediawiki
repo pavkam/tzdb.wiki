@@ -17,4 +17,4 @@ The project is [https://github.com/pavkam/tzdb/blob/master/LICENSE BSD licensed]
 <br/>
 <br/>
 ----
-'''Latest project news can be found on [[TZDBNewsAndUpdates|this page]].'''
+'''Latest project news can be found on [[News and Updates|this page]].'''
