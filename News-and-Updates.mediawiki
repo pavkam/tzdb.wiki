@@ -1,3 +1,13 @@
+= 23 April 2014 =
+* We have moved to GitHub!
+* The old Google Code repository will be removed.
+
+= 15 April 2014 =
+* New naming policy: version numbers consist of '''''TZDB''''' version with the tz database release version combined.
+* Version ''1.8.2014b'' is here with the latest tz database changes (''2014b'').
+* More alias mappings from CLDR project (wasn't updated for years).
+* Fixed '''TZUpdate''' for some alias cases and renamed to '''TZCompile'''.
+
 = 28 June 2013 =
 * Version ''1.8.130420'' is here with the latest tz database changes (''2013c'').
 * Fixed an alias issue for ''US Eastern Standard Time''.
@@ -52,7 +62,7 @@
 * Updated the bundled database to 2010m.
 * ''TZUpdate'' is now faster and a little better organized internally.
 * ''TZUpdate'' will now detect incorrect aliases and will not generate incorrect output but will rather skip the broken aliases.
-* ''TZDB-1.2-100927'' released including the mentioned fixes and updates.
+* Version ''1.2-100927'' released including the mentioned fixes and updates.
 
 = 17 September 2010 =
 * Added a new logo image to the repository and to the Google project site.
@@ -62,8 +72,8 @@
 * Renamed ''TZDB.dpk'' and ''TZDB.dproj'' to ''TZDBPK.dpk'' and etc. Having the package name equal to an unit name is a really bad thing!
 * Updated wiki pages to reflect the new changes.
 * Fixed some license headers.
-* '''TZDB-1.1-100816''' released including the mentioned fixes.
+* Version ''1.1-100816'' released including the mentioned fixes.
 
 = 15 September 2010 =
-* '''TZDB-1.0-100816''' released. The initial version contains the latest ''Olson Time Zone Database''.
+* Version ''1.0-100816'' released. The initial version contains the latest ''Olson Time Zone Database''.
 * The release is not considered stable yet.
