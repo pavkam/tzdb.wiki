@@ -13,5 +13,7 @@ Because the [http://www.twinsun.com/tz/tz-link.htm tz database] gets regular upd
 = License and Contact =
 The project is [https://github.com/pavkam/tzdb/blob/master/LICENSE BSD licensed]. You can either contact the author directly at '''ca/dot/work/at/outlook/dot/com'''; or, in case of bugs and requests you can submit them [https://github.com/pavkam/tzdb/issues here].
 
+
+
 ----
 '''Latest project news can be found on [[TZDBNewsAndUpdates|this page]].'''
