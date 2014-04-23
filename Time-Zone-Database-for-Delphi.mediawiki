@@ -14,5 +14,4 @@ Because the [http://www.twinsun.com/tz/tz-link.htm tz database] gets regular upd
 The project is [http://code.google.com/p/delphi-tzdb/source/browse/trunk/LICENSE.txt BSD licensed]. You can either contact the author directly at *alex/at/ciobanu/dot/org*; or, in case of bugs and requests you can submit them [http://code.google.com/p/delphi-tzdb/issues/list here].
 
 
-
-= Latest project news can be found on [TZDBNewsAndUpdates this page]. =
+=== Latest project news can be found on [TZDBNewsAndUpdates this page]. ===
