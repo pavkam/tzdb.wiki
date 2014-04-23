@@ -1,4 +1,4 @@
-==== Mission ====
+= Mission =
 '''''TZDB''''' provides a simple database and a specialized time zone class that allows accessing all time zones supported by [http://www.iana.org/time-zones Time Zone Database] project. One of the design goals is to keep the number of files that need to be included in one's project to minimum. Presently only two files are required to be included in a project to support the database.
 
 === Requirements ===
