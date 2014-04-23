@@ -5,7 +5,7 @@
 '''''TZDB''''' can be compiled on <tt>Delphi 6, 7, 8, 9, 10, 2007, 2009, 2010 and XE</tt> or <tt>FreePascal 2.0 and higher</tt>. TZDB is best used with '''Delphi XE''' which introduces [http://docwiki.embarcadero.com/VCL/XE/en/DateUtils.TTimeZone TTimeZone] class into RTL.
 
 = Using TZDB =
-You can read [[TZDBGettingStarted|this]] guide on how and what specifically to download; and how to integrate '''''TZDB''''' into your projects. For a few use examples consult [[Code Examples|this]] little guide.
+To use '''''TZDB''''' in your projects one will will need to download the latest stable release from this repository and chose specifically what integration method suits the needs of the project. For a few use examples consult [[Code Examples|this]] little guide.
 
 = Updates =
 Because the [http://www.twinsun.com/tz/tz-link.htm tz database] gets regular updates with newest daylight savings changes or fixes, '''''TZDB''''' needs to be updated to include those changes. Be sure to consult the downloads page in order to get the latest source drop. If you find that the last drop is behind the changes take some time and add an [https://github.com/pavkam/tzdb/issues issue].
