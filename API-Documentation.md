@@ -4,8 +4,7 @@ This page lists the types, their methods and their uses.
 
 ## `TBundledTimeZone`
 
-## Enums
-`TLocalTimeType`
+## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
 * `lttStandard`
   > The local time is in the Standard year period.
