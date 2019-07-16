@@ -2,6 +2,8 @@ The entirety of the API surface in TZDB is located in the [TZDB.pas](https://git
 
 This page lists the types, their methods and their uses.
 
+## `TBundledTimeZone`
+
 ## Enums
 `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
