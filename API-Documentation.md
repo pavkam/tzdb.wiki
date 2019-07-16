@@ -1,3 +1,7 @@
+The entirety of the API surface in TZDB is located in the [TZDB.pas](https://github.com/pavkam/tzdb/blob/master/src/TZDBPK/TZDB.pas) file. There are few type defined in the unit and it is very easy to get started with.
+
+This page lists the types, their methods and their uses.
+
 ### Enums
 `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
