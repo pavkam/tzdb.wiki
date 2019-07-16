@@ -78,7 +78,7 @@ function DaylightTimeEnd(const AYear: word): TDateTime;
 > Obtains the end date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+> ⚠️ **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function StandardTimeEnd(const AYear: word): TDateTime;
