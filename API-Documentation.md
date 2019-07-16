@@ -40,11 +40,76 @@ class function GetTimeZone(const ATimeZoneID: string): TBundledTimeZone;
 > Argument `ATimeZoneID` is the ID of the timezone to use (ex. _"Europe/Bucharest"_).
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
+```pascal
+function DaylightTimeStart(const AYear: Word): TDateTime;
+```
+> Obtains the start date/time of daylight saving period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
+```pascal
+function StandardTimeStart(const AYear: Word): TDateTime;
+```
+> Obtains the start date/time of standard period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
+```pascal
+function InvalidTimeStart(const AYear: word): TDateTime;
+```
+> Obtains the start date/time of invalid period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
+```pascal
+function AmbiguousTimeStart(const AYear: word): TDateTime;
+```
+> Obtains the start date/time of ambiguous period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
+```pascal
+function DaylightTimeEnd(const AYear: word): TDateTime;
+```
+> Obtains the end date/time of daylight saving period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
 
+```pascal
+function StandardTimeEnd(const AYear: word): TDateTime;
+```
+> Obtains the end date/time of standard period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+
+```pascal
+function InvalidTimeEnd(const AYear: word): TDateTime;
+```
+> Obtains the end date/time of invalid period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+
+```pascal
+function AmbiguousTimeEnd(const AYear: word): TDateTime;
+```
+> Obtains the end date/time of ambiguous period in the local time.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+
+```pascal
+function HasDaylightTime(const AYear: word): Boolean;
+```
+> Determines if the time zone has daylight saving period.
+> Argument `AYear` is the year to check.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 
 ## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
