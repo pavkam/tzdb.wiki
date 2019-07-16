@@ -121,6 +121,56 @@ function HasDaylightTime(const AYear: word): Boolean;
 > Argument `AYear` is the year to check.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 
+```pascal
+  function ToISO8601Format(const ADateTime: TDateTime): String;
+```
+> Converts an UTC date/time to the full ISO-8601 date time string.
+> Argument `ADateTime` is the UTC date/time to format.
+> Raises `EUnknownTimeZoneYear` if the date year is not in the bundled database.
+
+```pascal
+function GetAbbreviation(const ADateTime: TDateTime; 
+    const AForceDaylight: Boolean = false): string;
+```
+> Generates an abbreviation string for the given local time.
+> Argument `ADateTime` is the local time.
+> `Argument` AForceDaylight specifies if ambiguous periods should be treated as DST rather than standard time.
+> Raises `EUnknownTimeZoneYear` if the specified date/time year is not in the bundled database.
+> Raises `ELocalTimeInvalid` if the specified local time is invalid.
+
+```pascal
+function GetDisplayName(const ADateTime: TDateTime; 
+    const AForceDaylight: Boolean = false): string;
+```
+> Generates a display string for the given local time.
+> Argument `ADateTime` is the local time.
+> `Argument` AForceDaylight specifies if ambiguous periods should be treated as DST rather than standard time.
+> Raises `EUnknownTimeZoneYear` if the specified date/time year is not in the bundled database.
+> Raises `ELocalTimeInvalid` if the specified local time is invalid.
+
+```pascal
+function GetLocalTimeType(const ADateTime: TDateTime): TLocalTimeType;
+```
+> Returns the type of the local time.
+> Argument `ADateTime` is the local time.
+> `Argument` AForceDaylight specifies if ambiguous periods should be treated as DST rather than standard time.
+> Raises `EUnknownTimeZoneYear` if the specified date/time year is not in the bundled database.
+> Raises `ELocalTimeInvalid` if the specified local time is invalid.
+
+```pascal
+function IsAmbiguousTime(const ADateTime: TDateTime): Boolean;
+```
+> Checks whether the specified local time is ambiguous.
+> Argument `ADateTime` is the local time.
+> Raises `EUnknownTimeZoneYear` if the specified date/time year is not in the bundled database.
+
+```pascal
+  function IsDaylightTime(const ADateTime: TDateTime; const AForceDaylight: Boolean = false): Boolean;
+```
+> Checks whether the specified local time is in the daylight saving period.
+> Argument `ADateTime` is the local time.
+> Raises `EUnknownTimeZoneYear` if the specified date/time year is not in the bundled database.
+
 ## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
 * `lttStandard`
