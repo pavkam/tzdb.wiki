@@ -16,7 +16,8 @@ constructor Create(const ATimeZoneID: string)
 destructor Destroy; override;
 ```
 > Destroys the current instance.
-> **Do not call this method if the object was obtained through a call to `GetTimeZone`.**
+>
+>⚠️**Do not call this method if the object was obtained through a call to `GetTimeZone`.**
 
 ```pascal
 class function KnownTimeZones(const 
@@ -47,7 +48,8 @@ function DaylightTimeStart(const AYear: Word): TDateTime;
 > Obtains the start date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function StandardTimeStart(const AYear: Word): TDateTime;
@@ -55,7 +57,8 @@ function StandardTimeStart(const AYear: Word): TDateTime;
 > Obtains the start date/time of standard period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function InvalidTimeStart(const AYear: word): TDateTime;
@@ -63,7 +66,8 @@ function InvalidTimeStart(const AYear: word): TDateTime;
 > Obtains the start date/time of invalid period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function AmbiguousTimeStart(const AYear: word): TDateTime;
@@ -71,7 +75,8 @@ function AmbiguousTimeStart(const AYear: word): TDateTime;
 > Obtains the start date/time of ambiguous period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function DaylightTimeEnd(const AYear: word): TDateTime;
@@ -79,7 +84,8 @@ function DaylightTimeEnd(const AYear: word): TDateTime;
 > Obtains the end date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> ⚠️ **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function StandardTimeEnd(const AYear: word): TDateTime;
@@ -87,7 +93,8 @@ function StandardTimeEnd(const AYear: word): TDateTime;
 > Obtains the end date/time of standard period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function InvalidTimeEnd(const AYear: word): TDateTime;
@@ -95,7 +102,8 @@ function InvalidTimeEnd(const AYear: word): TDateTime;
 > Obtains the end date/time of invalid period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function AmbiguousTimeEnd(const AYear: word): TDateTime;
@@ -103,7 +111,8 @@ function AmbiguousTimeEnd(const AYear: word): TDateTime;
 > Obtains the end date/time of ambiguous period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
-> **This function considers the first period of this type and will not work properly for complicated time zones.** 
+>
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
 
 ```pascal
 function HasDaylightTime(const AYear: word): Boolean;
