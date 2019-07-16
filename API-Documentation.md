@@ -10,7 +10,7 @@ constructor Create(const ATimeZoneID: string)
 > `ATimeZoneID` is the ID of the timezone to use (ex. _"Europe/Bucharest"_).
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 >
-> ⚠️ **It is recommended that `GetTimeZone` is used instead of this constructor. The instances will be cached and reused in this case.**
+>⚠️**It is recommended that `GetTimeZone` is used instead of this constructor. The instances will be cached and reused in this case.**
 
 ```pascal
 destructor Destroy; override;
