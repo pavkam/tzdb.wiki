@@ -8,7 +8,7 @@ constructor Create(const ATimeZoneID: string)
 ```
 > Creates a new instance of this timezone class.
 > `ATimeZoneID` is the ID of the timezone to use (ex. _"Europe/Bucharest"_).
-> Raises [ETimeZoneInvalid] if the specified ID cannot be found in the bundled database.
+> Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
 ## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
