@@ -10,6 +10,18 @@ constructor Create(const ATimeZoneID: string)
 > `ATimeZoneID` is the ID of the timezone to use (ex. _"Europe/Bucharest"_).
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
+```pascal
+destructor Destroy; override;
+```
+> Destroys the current instance.
+
+```pascal
+class function KnownTimeZones(const AIncludeAliases: Boolean = False): TArray<string>;
+```
+> Returns a list of known time zones.
+> Set `AIncludeAliases` to `True` to include time zone aliases into the list.
+> Returns an array of strings representing the IDs of the known time zones.
+
 ## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
 * `lttStandard`
