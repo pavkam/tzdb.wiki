@@ -6,8 +6,8 @@ This page lists the types, their methods and their uses.
 ```pascal 
 constructor Create(const ATimeZoneID: string)
 ```
-> Creates a new instance of this timezone class.</summary>
-> ATimeZoneID is the ID of the timezone to use (ex. "Europe/Bucharest").
+> Creates a new instance of this timezone class.
+> `ATimeZoneID` is the ID of the timezone to use (ex. _"Europe/Bucharest"_).
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
 ## `TLocalTimeType`
