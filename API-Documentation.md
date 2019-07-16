@@ -16,7 +16,8 @@ destructor Destroy; override;
 > Destroys the current instance.
 
 ```pascal
-class function KnownTimeZones(const AIncludeAliases: Boolean = False): TArray<string>;
+class function KnownTimeZones(const 
+    AIncludeAliases: Boolean = False): TArray<string>;
 ```
 > Returns a list of known time zones.
 > Set `AIncludeAliases` to `True` to include time zone aliases into the list.
