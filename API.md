@@ -1,13 +1,13 @@
 ### Enums
 `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
-* lttStandard
+* `lttStandard`
   > The local time is in the Standard year period.
-* lttDaylight
+* `lttDaylight`
   > The local time is in the DST year period.
-* lttAmbiguous
+* `lttAmbiguous`
   > The local time is in DST -> Standard year period.
-* lttInvalid
+* `lttInvalid`
   > The local time is in the Standard -> DST year period.
 
 ### Exceptions
