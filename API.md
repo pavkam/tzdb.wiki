@@ -1,5 +1,16 @@
-### Exceptions
+### Enums
+`TLocalTimeType`
+> Defines four types that a local date/time type can be in.
+* lttStandard
+  > The local time is in the Standard year period.
+* lttDaylight
+  > The local time is in the DST year period.
+* lttAmbiguous
+  > The local time is in DST -> Standard year period.
+* lttInvalid
+  > The local time is in the Standard -> DST year period.
 
+### Exceptions
 * `ELocalTimeInvalid`
   > Exception thrown when the passed local time is invalid.
 * `ETimeZoneInvalid`
