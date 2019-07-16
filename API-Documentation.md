@@ -181,7 +181,8 @@ function IsInvalidTime(const ADateTime: TDateTime): Boolean;
 > Raises `EUnknownTimeZoneYear` if the year of the specified date/time year is not in the bundled database.
 
 ```pascal
-  function IsStandardTime(const ADateTime: TDateTime; const AForceDaylight: Boolean = false): Boolean;
+function IsStandardTime(const ADateTime: TDateTime; 
+    const AForceDaylight: Boolean = false): Boolean;
 ```
 > Checks whether the specified local time is standard.
 > Argument `ADateTime` is the local time.
@@ -217,10 +218,24 @@ function ToUniversalTime(const ADateTime: TDateTime;
 > Raises `ELocalTimeInvalid` if the specified local time is invalid.
 
 ```pascal
-
+property ID: string;
 ```
-> ...
-
+> Returns the ID of the timezone. An ID is a string that should uniquely identify the timezone.
+  
+```pascal
+property DisplayName: string;
+```
+> Returns the current time zone's display name string.
+  
+```pascal
+property Abbreviation: string;
+```
+> Returns the current time zone's abbreviation string.
+  
+```pascal
+property UtcOffset: TTimeSpan
+```
+> Returns the current time zone's UTC offset.
 
 ## `TLocalTimeType`
 > Defines four types that a local date/time type can be in.
