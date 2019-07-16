@@ -7,8 +7,8 @@ This page lists the types, their methods and their uses.
 constructor Create(const ATimeZoneID: string)
 ```
 > Creates a new instance of this timezone class.</summary>
-> <param name="ATimeZoneID">The ID of the timezone to use (ex. "Europe/Bucharest").</param>
-> <exception cref="TZDB|ETimeZoneInvalid">The specified ID cannot be found in the bundled database
+> ATimeZoneID is the ID of the timezone to use (ex. "Europe/Bucharest").
+> Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
   ///  <summary>Destroys the current instance.</summary>
   destructor Destroy; override;
