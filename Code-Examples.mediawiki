@@ -1,6 +1,6 @@
 = Obtaining an arbitrary time zone =
 The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
-<pre>
+```pascal
 var
   LAmsterdam: TTimeZone;
 begin
@@ -9,10 +9,10 @@ begin
   ...
   LAmsterdam.Free;
 end;
-</pre>
+```
 
 The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
-<pre>
+```pascal
 var
   LAmsterdam: TTimeZone;
 begin
@@ -20,11 +20,11 @@ begin
   ...
   ...
 end;
-</pre>
+```
 
 = Enumerating the available time zones =
 The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
-<pre>
+```pascal
 var
   LTZID: string;
 begin
@@ -32,7 +32,7 @@ begin
   for LTZID in TBundledTimeZone.KnownTimeZones(true) do
     WriteLn(LTZID);
 end;
-</pre>
+```
 
 Note that I passed <code>true</code> to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output or not.
 
@@ -41,7 +41,7 @@ Note that I passed <code>true</code> to <code>KnownTimeZones</code> method. This
 
 = Converting local times =
 The following example show a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in ''Sydney, Australia''.
-<pre>
+```pascal
 var
   LSydney: TTimeZone;
   LMadeUpLocalTime, LUniversalTime,
@@ -60,4 +60,4 @@ begin
   WriteLn(Format('When in my time zone the time was %s, in Sydney it was %s.',
    [DateTimeToStr(LMadeUpLocalTime), DateTimeToStr(LSydneyTime)]));
 end;
-</pre>
+```
