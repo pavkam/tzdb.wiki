@@ -1,5 +1,5 @@
 = Obtaining an arbitrary time zone =
-> The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
+The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
 ```pascal
 var
   LAmsterdam: TTimeZone;
@@ -11,7 +11,7 @@ begin
 end;
 ```
 
-> The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
+The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
 ```pascal
 var
   LAmsterdam: TTimeZone;
@@ -23,7 +23,7 @@ end;
 ```
 
 = Enumerating the available time zones =
-> The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
+The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
 ```pascal
 var
   LTZID: string;
@@ -40,7 +40,7 @@ Note that I passed <code>true</code> to <code>KnownTimeZones</code> method. This
 '''''TZDB''''' also includes a large number of aliases for each time zone ID. For example ''Australia/Darwin'' time zone has an alias of ''AUS Central Standard Time'' (Windows naming); and ''Etc/GMT+1'' has an alias of ''GMT+1''. The query operations automatically look up aliases so there is nothing more you should do about them.
 
 = Converting local times =
-> The following example show a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in ''Sydney, Australia''.
+The following example show a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in ''Sydney, Australia''.
 ```pascal
 var
   LSydney: TTimeZone;
@@ -63,7 +63,7 @@ end;
 ```
 
 = Advanced features =
-> The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
+The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
 ```pascal
 var
   LTZ: TTimeZone;
@@ -84,6 +84,25 @@ begin
       Inc(LDays, DaysBetween(LSegment.EndsAt, LSegment.StartsAt)); 
   end;
 
+  WriteLn('There are a total of ', LDays, ' DST days in time zone "', LTZ.ID, '".');
+end;
+```
+
+The same can be achieved by using a set of helper methods:
+```pascal
+var
+  LTZ: TTimeZone;
+  LDays: Integer;
+begin
+  // Get the TZ and break a year into segments.
+  LTZ := TBundledTimeZone.GetTimeZone('Europe/Paris');
+
+  // A simpler form that takes care of some complexity but only works for simple time zones.
+  if LTZ.HasDaylightTime(2019) then
+    LDays := DaysBetween(LTZ.DaylightTimeEnd(2019), LTZ.DaylightTimeStart(2019))
+  else 
+    LDays := 0;
+ 
   WriteLn('There are a total of ', LDays, ' DST days in time zone "', LTZ.ID, '".');
 end;
 ```
