@@ -10,8 +10,7 @@ begin
   LAmsterdam.Free;
 end;
 ```
-
-The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
+> The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
 ```pascal
 var
   LAmsterdam: TTimeZone;
