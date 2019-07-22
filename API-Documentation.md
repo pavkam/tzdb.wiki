@@ -248,6 +248,35 @@ property UtcOffset: TTimeSpan
 * `lttInvalid`
   > The local time is in the Standard -> DST year period.
 
+
+## `TYearSegment`
+> Record that describes a particular date/time segment within a calendar year. Instances of this record are returned by `TBundledTimeZone.GetYearBreakdown` method.
+
+```pascal
+property StartsAt: TDateTime;
+```
+> The date/time value representing the start of the segment.
+
+```pascal
+property EndsAt: TDateTime;
+```
+> The date/time value representing the end of the segment.
+
+```pascal
+property LocalType: TDateTime;
+```
+> An enum value representing the local time type of the segment.
+
+```pascal
+    property DisplayName: string;
+```
+> The time zone display name used to describe the segment.
+
+```pascal
+    property UtcOffset: TTimeSpan;
+```
+> Time zone offset (including the DST bias).
+
 ## `ELocalTimeInvalid`
   > Exception thrown when the passed local time is invalid.
 ## `ETimeZoneInvalid`
