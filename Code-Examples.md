@@ -1,4 +1,4 @@
-### Obtaining an arbitrary time zone
+## Obtaining an arbitrary time zone
 The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
 ```pascal
 var
@@ -22,7 +22,7 @@ begin
 end;
 ```
 
-= Enumerating the available time zones =
+## Enumerating the available time zones
 The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
 ```pascal
 var
@@ -36,11 +36,11 @@ end;
 
 Note that I passed <code>true</code> to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output or not.
 
-= Aliases =
-'''''TZDB''''' also includes a large number of aliases for each time zone ID. For example ''Australia/Darwin'' time zone has an alias of ''AUS Central Standard Time'' (Windows naming); and ''Etc/GMT+1'' has an alias of ''GMT+1''. The query operations automatically look up aliases so there is nothing more you should do about them.
+## Aliases
+TZDB also includes a large number of aliases for each time zone ID. For example `Australia/Darwin` time zone has an alias of `AUS Central Standard Time` (Windows naming); and `Etc/GMT+1` has an alias of `GMT+1`. The query operations automatically look up aliases so do not have to worry about them.
 
-= Converting local times =
-The following example show a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in ''Sydney, Australia''.
+## Converting local times
+The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
 ```pascal
 var
   LSydney: TTimeZone;
