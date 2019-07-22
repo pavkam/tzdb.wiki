@@ -75,7 +75,8 @@ begin
   LTZ := TBundledTimeZone.GetTimeZone('Europe/Paris');
   LSegments := LTZ.GetYearBreakdown(2019);
 
-  // Iterate all segments to find the DST ones (yes, there might be multiple DSTs per year!):
+  // Iterate all segments to find the DST ones 
+  // (yes, there might be multiple DSTs per year!):
   LDays := 0;
   for LSegment in LSegments do
   begin
@@ -97,7 +98,8 @@ begin
   // Get the TZ and break a year into segments.
   LTZ := TBundledTimeZone.GetTimeZone('Europe/Paris');
 
-  // A simpler form that takes care of some complexity but only works for simple time zones.
+  // A simpler form that takes care of some complexity but only works 
+  // for simple time zones.
   if LTZ.HasDaylightTime(2019) then
     LDays := DaysBetween(LTZ.DaylightTimeEnd(2019), LTZ.DaylightTimeStart(2019))
   else 
