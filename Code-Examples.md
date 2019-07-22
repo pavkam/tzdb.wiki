@@ -1,5 +1,5 @@
 ## Obtaining an arbitrary time zone
-> The following code retrieves a time zone instance for `Europe/Amsterdam`. The instance needs to be freed after use if the constructor is used to create it (rather than the factory method).
+The following code retrieves a time zone instance for `Europe/Amsterdam`. The instance needs to be freed after use if the constructor is used to create it (rather than the factory method).
 ```pascal
 var
   LAmsterdam: TTimeZone;
@@ -10,7 +10,7 @@ begin
   LAmsterdam.Free;
 end;
 ```
-> The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
+The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
 ```pascal
 var
   LAmsterdam: TTimeZone;
@@ -22,7 +22,7 @@ end;
 ```
 
 ## Enumerating the available time zones
-> The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
+The following example simply displays all time zones that are known to TZDB.
 ```pascal
 var
   LTZID: string;
@@ -32,13 +32,12 @@ begin
     WriteLn(LTZID);
 end;
 ```
-> Note that <code>true</code> has been passed to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output.
+Note that <code>true</code> has been passed to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output.
 
-## Aliases
 > TZDB also includes a large number of aliases for each time zone ID. For example `Australia/Darwin` time zone has an alias of `AUS Central Standard Time` (Windows naming); and `Etc/GMT+1` has an alias of `GMT+1`. The query operations automatically look up aliases so do not have to worry about them.
 
 ## Converting local times
-> The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
+The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
 ```pascal
 var
   LSydney: TTimeZone;
