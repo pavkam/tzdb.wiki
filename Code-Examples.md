@@ -59,7 +59,7 @@ end;
 ```
 
 ## Advanced features
-> The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
+The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
 ```pascal
 var
   LTZ: TTimeZone;
@@ -84,7 +84,7 @@ begin
   WriteLn('There are a total of ', LDays, ' DST days in time zone "', LTZ.ID, '".');
 end;
 ```
-> The same can be achieved by using a set of helper methods:
+The same can be achieved by using a set of helper methods:
 ```pascal
 var
   LTZ: TTimeZone;
@@ -103,3 +103,4 @@ begin
   WriteLn('There are a total of ', LDays, ' DST days in time zone "', LTZ.ID, '".');
 end;
 ```
+> ❗️Methods such as `DaylightTimeEnd` or `StandardTimeStart` etc. are unsafe for serious use as they will fail to account for time zones that have more than one DST.
