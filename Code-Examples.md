@@ -1,5 +1,5 @@
 ## Obtaining an arbitrary time zone
-The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
+> The following code retrieves a time zone instance for `Europe/Amsterdam`. The instance needs to be freed after use if the constructor is used to create it (rather than the factory method).
 ```pascal
 var
   LAmsterdam: TTimeZone;
