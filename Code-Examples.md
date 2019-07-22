@@ -1,4 +1,4 @@
-= Obtaining an arbitrary time zone =
+### Obtaining an arbitrary time zone
 The following code retrieves a time zone instance for Amsterdam. The instance needs to be freed after use if the constructor is used to create it.
 ```pascal
 var
