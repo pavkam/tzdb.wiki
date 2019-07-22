@@ -22,7 +22,7 @@ end;
 ```
 
 ## Enumerating the available time zones
-The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
+> The following example simply write on screen all time zones that are known to '''''TZDB'''''. You can use this method to display the time zones in a list in your application or whatever other use.
 ```pascal
 var
   LTZID: string;
@@ -32,14 +32,13 @@ begin
     WriteLn(LTZID);
 end;
 ```
-
-Note that I passed <code>true</code> to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output or not.
+> Note that <code>true</code> has been passed to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output.
 
 ## Aliases
-TZDB also includes a large number of aliases for each time zone ID. For example `Australia/Darwin` time zone has an alias of `AUS Central Standard Time` (Windows naming); and `Etc/GMT+1` has an alias of `GMT+1`. The query operations automatically look up aliases so do not have to worry about them.
+> TZDB also includes a large number of aliases for each time zone ID. For example `Australia/Darwin` time zone has an alias of `AUS Central Standard Time` (Windows naming); and `Etc/GMT+1` has an alias of `GMT+1`. The query operations automatically look up aliases so do not have to worry about them.
 
 ## Converting local times
-The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
+> The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
 ```pascal
 var
   LSydney: TTimeZone;
@@ -61,8 +60,8 @@ begin
 end;
 ```
 
-= Advanced features =
-The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
+## Advanced features
+> The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
 ```pascal
 var
   LTZ: TTimeZone;
@@ -87,8 +86,7 @@ begin
   WriteLn('There are a total of ', LDays, ' DST days in time zone "', LTZ.ID, '".');
 end;
 ```
-
-The same can be achieved by using a set of helper methods:
+> The same can be achieved by using a set of helper methods:
 ```pascal
 var
   LTZ: TTimeZone;
