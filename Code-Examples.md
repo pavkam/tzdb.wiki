@@ -32,8 +32,7 @@ begin
     WriteLn(LTZID);
 end;
 ```
-Note that <code>true</code> has been passed to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output.
-
+> ❗️Note that <code>true</code> has been passed to <code>KnownTimeZones</code> method. This parameter controls whether aliases are included into the output.
 > TZDB also includes a large number of aliases for each time zone ID. For example `Australia/Darwin` time zone has an alias of `AUS Central Standard Time` (Windows naming); and `Etc/GMT+1` has an alias of `GMT+1`. The query operations automatically look up aliases so do not have to worry about them.
 
 ## Converting local times
