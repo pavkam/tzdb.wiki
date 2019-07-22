@@ -2,6 +2,55 @@ The entirety of the API surface in TZDB is located in the [TZDB.pas](https://git
 
 This page lists the types, their methods and their uses.
 
+## `TLocalTimeType`
+> Defines four types that a local date/time type can be in.
+* `lttStandard`
+  > The local time is in the Standard year period.
+* `lttDaylight`
+  > The local time is in the DST year period.
+* `lttAmbiguous`
+  > The local time is in DST -> Standard year period.
+* `lttInvalid`
+  > The local time is in the Standard -> DST year period.
+
+## `TYearSegment`
+> Record that describes a particular date/time segment within a calendar year. Instances of this record are returned by `TBundledTimeZone.GetYearBreakdown` method.
+
+```pascal
+property StartsAt: TDateTime;
+```
+> The date/time value representing the start of the segment (incl. milliseconds).
+
+```pascal
+property EndsAt: TDateTime;
+```
+> The date/time value representing the end of the segment (incl. milliseconds).
+
+```pascal
+property LocalType: TLocalTimeType;
+```
+> Indicates the segment's local time type.
+
+```pascal
+property DisplayName: string;
+```
+> The time zone display name used to describe the segment.
+
+```pascal
+property UtcOffset: TTimeSpan;
+```
+> Time zone offset (including the DST bias).
+
+## `TYearSegmentArray`
+> An array of `TYearSegment` which is returned by `TBundledTimeZone.GetYearBreakdown` method.
+
+## `ELocalTimeInvalid`
+  > Exception thrown when the passed local time is invalid.
+## `ETimeZoneInvalid`
+  > Exception type used to signal the caller code that a requested time zone is not present in the bundled database or that its format is invalid.
+## `EUnknownTimeZoneYear`
+  > Exception type used to signal the caller code that date/time year details are not bundled for the given time zone.
+
 ## `TBundledTimeZone`
 ```pascal 
 constructor Create(const ATimeZoneID: string)
@@ -21,7 +70,7 @@ destructor Destroy; override;
 
 ```pascal
 class function KnownTimeZones(const 
-    AIncludeAliases: Boolean = False): TArray<string>;
+    AIncludeAliases: Boolean = False): TStringDynArray;
 ```
 > Returns a list of known time zones.
 > Set `AIncludeAliases` to `True` to include time zone aliases into the list.
@@ -43,13 +92,20 @@ class function GetTimeZone(const ATimeZoneID: string): TBundledTimeZone;
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
 ```pascal
+function GetYearBreakdown(const AYear: Word): TYearSegmentArray;
+```
+> Breaks a given year into components segments.
+> Argument `AYear` is the year to get data for.
+> Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
+
+```pascal
 function DaylightTimeStart(const AYear: Word): TDateTime;
 ```
 > Obtains the start date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
->⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
+>⚠️**This function considers the first period of this type and will not work properly for complicated time zones.**
 
 ```pascal
 function StandardTimeStart(const AYear: Word): TDateTime;
@@ -236,50 +292,3 @@ property Abbreviation: string;
 property UtcOffset: TTimeSpan
 ```
 > Returns the current time zone's UTC offset.
-
-## `TLocalTimeType`
-> Defines four types that a local date/time type can be in.
-* `lttStandard`
-  > The local time is in the Standard year period.
-* `lttDaylight`
-  > The local time is in the DST year period.
-* `lttAmbiguous`
-  > The local time is in DST -> Standard year period.
-* `lttInvalid`
-  > The local time is in the Standard -> DST year period.
-
-
-## `TYearSegment`
-> Record that describes a particular date/time segment within a calendar year. Instances of this record are returned by `TBundledTimeZone.GetYearBreakdown` method.
-
-```pascal
-property StartsAt: TDateTime;
-```
-> The date/time value representing the start of the segment.
-
-```pascal
-property EndsAt: TDateTime;
-```
-> The date/time value representing the end of the segment.
-
-```pascal
-property LocalType: TDateTime;
-```
-> An enum value representing the local time type of the segment.
-
-```pascal
-    property DisplayName: string;
-```
-> The time zone display name used to describe the segment.
-
-```pascal
-    property UtcOffset: TTimeSpan;
-```
-> Time zone offset (including the DST bias).
-
-## `ELocalTimeInvalid`
-  > Exception thrown when the passed local time is invalid.
-## `ETimeZoneInvalid`
-  > Exception type used to signal the caller code that a requested time zone is not present in the bundled database or that its format is invalid.
-## `EUnknownTimeZoneYear`
-  > Exception type used to signal the caller code that date/time year details are not bundled for the given time zone.
