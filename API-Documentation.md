@@ -94,7 +94,7 @@ class function GetTimeZone(const ATimeZoneID: string): TBundledTimeZone;
 ```pascal
 property DbVersion: string;
 ```
-> Returns the current version of the IANA TZDB bundled with this unit.
+> Returns the current version of the IANA TZDB bundled with this unit. Example: `2019b`.
 
 ```pascal
 function GetYearBreakdown(const AYear: Word): TYearSegmentArray;
