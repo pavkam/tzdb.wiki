@@ -92,6 +92,11 @@ class function GetTimeZone(const ATimeZoneID: string): TBundledTimeZone;
 > Raises `ETimeZoneInvalid` if the specified ID cannot be found in the bundled database.
 
 ```pascal
+property DbVersion: string;
+```
+> Returns the current version of the IANA TZDB bundled with this unit.
+
+```pascal
 function GetYearBreakdown(const AYear: Word): TYearSegmentArray;
 ```
 > Breaks a given year into components segments.
