@@ -1,3 +1,12 @@
+## Checking the version of the database
+Each distribution/version of TZDB contains a fully-compiled version of latest IANA database. To check the version that is included in a specific distribution of TZDB a method `DbVersion` is available:
+```pascal
+uses TZDB;
+begin
+  WriteLn('This TZDB uses version ',TBundledTimeZone.DbVersion); 
+end;
+```
+
 ## Obtaining an arbitrary time zone
 The following code retrieves a time zone instance for `Europe/Amsterdam`. The instance needs to be freed after use if the constructor is used to create it (rather than the factory method).
 ```pascal
