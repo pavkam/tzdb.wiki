@@ -3,7 +3,7 @@ Each distribution/version of TZDB contains a fully-compiled version of latest IA
 ```pascal
 uses TZDB;
 begin
-  WriteLn('This TZDB uses version ',TBundledTimeZone.DbVersion); 
+  WriteLn('This TZDB uses version ', TBundledTimeZone.DbVersion); 
 end;
 ```
 
