@@ -113,6 +113,7 @@ function DaylightTimeStart(const AYear: Word): TDateTime;
 ```
 > Obtains the start date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.**
@@ -122,6 +123,7 @@ function StandardTimeStart(const AYear: Word): TDateTime;
 ```
 > Obtains the start date/time of standard period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -131,6 +133,7 @@ function InvalidTimeStart(const AYear: word): TDateTime;
 ```
 > Obtains the start date/time of invalid period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -140,6 +143,7 @@ function AmbiguousTimeStart(const AYear: word): TDateTime;
 ```
 > Obtains the start date/time of ambiguous period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -149,6 +153,7 @@ function DaylightTimeEnd(const AYear: word): TDateTime;
 ```
 > Obtains the end date/time of daylight saving period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -158,6 +163,7 @@ function StandardTimeEnd(const AYear: word): TDateTime;
 ```
 > Obtains the end date/time of standard period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -167,6 +173,7 @@ function InvalidTimeEnd(const AYear: word): TDateTime;
 ```
 > Obtains the end date/time of invalid period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
@@ -176,6 +183,7 @@ function AmbiguousTimeEnd(const AYear: word): TDateTime;
 ```
 > Obtains the end date/time of ambiguous period in the local time.
 > Argument `AYear` is the year to get data for.
+> Returns the requested date/time  or `00/00/0000 00:00:00.000` if there's no such period in the given year.
 > Raises `EUnknownTimeZoneYear` if the specified year is not in the bundled database.
 >
 >⚠️**This function considers the first period of this type and will not work properly for complicated time zones.** 
