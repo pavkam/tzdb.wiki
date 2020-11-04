@@ -11,7 +11,7 @@ end;
 The following code retrieves a time zone instance for `Europe/Amsterdam`. The instance needs to be freed after use if the constructor is used to create it (rather than the factory method).
 ```pascal
 var
-  LAmsterdam: TTimeZone;
+  LAmsterdam: TBundledTimeZone;
 begin
   LAmsterdam := TBundledTimeZone.Create('Europe/Amsterdam');
   ...
@@ -22,7 +22,7 @@ end;
 The same example but using a factory method for better caching support. In this case the instance must not be freed since it is cached internally.
 ```pascal
 var
-  LAmsterdam: TTimeZone;
+  LAmsterdam: TBundledTimeZone;
 begin
   LAmsterdam := TBundledTimeZone.GetTimeZone('Europe/Amsterdam');
   ...
@@ -48,7 +48,7 @@ end;
 The following example shows a simple program that takes an arbitrary local time (in current time zone) and then displays the time as seen in `Sydney, Australia`.
 ```pascal
 var
-  LSydney: TTimeZone;
+  LSydney: TBundledTimeZone;
   LMadeUpLocalTime, LUniversalTime,
     LSydneyTime: TDateTime;
 begin
@@ -71,7 +71,7 @@ end;
 The example below shows how to use the `GetYearBreakdown` method to calculate the number of days observing the DST.
 ```pascal
 var
-  LTZ: TTimeZone;
+  LTZ: TBundledTimeZone;
   LSegments: TYearSegmentArray;
   LSegment: TYearSegment;
   LDays: Integer;
@@ -96,7 +96,7 @@ end;
 The same can be achieved by using a set of helper methods:
 ```pascal
 var
-  LTZ: TTimeZone;
+  LTZ: TBundledTimeZone;
   LDays: Integer;
 begin
   // Get the TZ and break a year into segments.
